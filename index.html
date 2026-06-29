@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Letter Creator</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#333;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+#output{
+    margin-top:20px;
+    padding:15px;
+    border:1px solid #ddd;
+    background:#fafafa;
+    white-space:pre-wrap;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Auto Letter Creator</h1>
+
+    <label>Letter Type</label>
+    <select id="type">
+        <option value="leave">Leave Letter</option>
+        <option value="job">Job Application</option>
+        <option value="request">Request Letter</option>
+    </select>
+
+    <label>Your Name</label>
+    <input type="text" id="name">
+
+    <label>Recipient Name</label>
+    <input type="text" id="recipient">
+
+    <label>Reason / Subject</label>
+    <textarea id="reason"></textarea>
+
+    <button onclick="generateLetter()">Generate Letter</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+function generateLetter() {
+
+    let type = document.getElementById("type").value;
+    let name = document.getElementById("name").value;
+    let recipient = document.getElementById("recipient").value;
+    let reason = document.getElementById("reason").value;
+
+    let letter = "";
+
+    if(type === "leave"){
+        letter = `To,
+${recipient}
+
+Subject: Leave Request
+
+Dear Sir/Madam,
+
+I am ${name}. I kindly request leave due to ${reason}. I would be grateful if you approve my leave.
+
+Thank you.
+
+Sincerely,
+${name}`;
+    }
+
+    else if(type === "job"){
+        letter = `To,
+${recipient}
+
+Subject: Job Application
+
+Dear Hiring Manager,
+
+I am ${name} and would like to apply for a position in your organization. ${reason}
+
+I look forward to hearing from you.
+
+Sincerely,
+${name}`;
+    }
+
+    else{
+        letter = `To,
+${recipient}
+
+Subject: Request Letter
+
+Dear Sir/Madam,
+
+I am ${name}. I would like to request ${reason}.
+
+Thank you for your consideration.
+
+Sincerely,
+${name}`;
+    }
+
+    document.getElementById("output").innerText = letter;
+}
+</script>
+
+</body>
+</html>
